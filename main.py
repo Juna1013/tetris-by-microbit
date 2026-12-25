@@ -28,6 +28,14 @@ while True:
             board[y][x] = True
 
             if all(board[y]):
+                for col in range(5): # そろった行のLEDを1度消す
+                    display.set_pixel(col, y, 0)
+                sleep(200)
+
+                for col in range(5): # 再度点灯する
+                    display.set_pixel(col, y, 9)
+                sleep(200)
+
                 board.pop(y) # 埋まった行を取り除く
                 board.insert(0, [False] * 5) # 一番上に空行を追加
 
