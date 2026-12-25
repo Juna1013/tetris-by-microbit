@@ -61,7 +61,7 @@ while True:
                 while True:
                     sleep(1000)
 
-        last_fall = now
+        last_fall = running_time()
 
     # 保存したブロックと、落下中のブロックを表示
     display.clear()
