@@ -1,6 +1,5 @@
 from microbit import display, button_a, button_b, sleep, running_time  # pyright: ignore[reportMissingImports]
 
-board = [[False] * 5 for _ in range(5)]
 x = 2
 y = 0
 last_fall = running_time()
@@ -14,10 +13,20 @@ game_over_pattern = [
     [1, 0, 0, 0, 1],
 ]
 
+# 5×5マスを初期化
+board = []
+for row in range(5):
+    board_row = []
+
+    for col in range(5):
+        board_row.append(False)
+
+    board.append(board_row)
+
 while True:
-    if button_a.was_pressed() and x > 0 and not board[y][x - 1]: # ブロックを左に移動する
+    if button_a.was_pressed() and (x > 0) and (not board[y][x - 1]): # ブロックを左に移動する
         x -= 1
-    elif button_b.was_pressed() and x < 4 and not board[y][x + 1]: # ブロックを右に移動する
+    elif button_b.was_pressed() and (x < 4) and (not board[y][x + 1]): # ブロックを右に移動する
         x += 1
 
     now = running_time()
@@ -27,7 +36,7 @@ while True:
         else:
             board[y][x] = True
 
-            if all(board[y]):
+            if all(board[y]): #横1列のブロックがそろったとき
                 for col in range(5): # そろった行のLEDを1度消す
                     display.set_pixel(col, y, 0)
                 sleep(200)
@@ -39,6 +48,7 @@ while True:
                 board.pop(y) # 埋まった行を取り除く
                 board.insert(0, [False] * 5) # 一番上に空行を追加
 
+            # 次のブロックの落下のために初期化
             x = 2
             y = 0
 
