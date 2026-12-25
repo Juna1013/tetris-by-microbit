@@ -1,4 +1,4 @@
-from microbit import display
+from microbit import display  # pyright: ignore[reportMissingImports]
 
 display.clear()
 display.set_pixel(0, 0, 9)
