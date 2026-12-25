@@ -6,6 +6,14 @@ y = 0
 last_fall = running_time()
 fall_interval = 1000
 
+game_over_pattern = [
+    [1, 0, 0, 0, 1],
+    [0, 1, 0, 1, 0],
+    [0, 0, 1, 0, 0],
+    [0, 1, 0, 1, 0],
+    [1, 0, 0, 0, 1],
+]
+
 while True:
     if button_a.was_pressed() and x > 0 and not board[y][x - 1]: # ブロックを左に移動する
         x -= 1
@@ -23,7 +31,10 @@ while True:
 
             if board[y][x]:
                 display.clear()
-                display.show("X")
+                for row in range(5):
+                    for col in range(5):
+                        if game_over_pattern[row][col]:
+                            display.set_pixel(col, row, 9)
                 while True:
                     sleep(1000)
 
