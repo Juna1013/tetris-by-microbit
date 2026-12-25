@@ -1,23 +1,40 @@
 from microbit import display, button_a, button_b, sleep, running_time  # pyright: ignore[reportMissingImports]
 
+board = [[False] * 5 for _ in range(5)]
 x = 2
 y = 0
 last_fall = running_time()
 fall_interval = 1000
 
 while True:
-    if button_a.was_pressed() and x > 0: # ブロックを左に移動する
+    if button_a.was_pressed() and x > 0 and not board[y][x - 1]: # ブロックを左に移動する
         x -= 1
-    elif button_b.was_pressed() and x < 4: # ブロックを右に移動する
+    elif button_b.was_pressed() and x < 4 and not board[y][x + 1]: # ブロックを右に移動する
         x += 1
 
     now = running_time()
     if now - last_fall >= fall_interval:
-        y += 1
-        if y > 4:
+        if y < 4 and not board[y + 1][x]: # 1マス下が空いていれば落下、塞がっていれば着地
+            y += 1
+        else:
+            board[y][x] = True
+            x = 2
             y = 0
+
+            if board[y][x]:
+                display.clear()
+                display.show("X")
+                while True:
+                    sleep(1000)
+
         last_fall = now
 
+    # 保存したブロックと、落下中のブロックを表示
     display.clear()
+    for row in range(5):
+        for col in range(5):
+            if board[row][col]:
+                display.set_pixel(col, row, 9)
+
     display.set_pixel(x, y, 9)
     sleep(20)
