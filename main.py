@@ -26,6 +26,11 @@ while True:
             y += 1
         else:
             board[y][x] = True
+
+            if all(board[y]):
+                board.pop(y) # 埋まった行を取り除く
+                board.insert(0, [False] * 5) # 一番上に空行を追加
+
             x = 2
             y = 0
 
